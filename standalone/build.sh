@@ -24,9 +24,8 @@ for s in "$HERE/main.cpp" "$BUILD/gen/vendor/oplus/hardware/gameopt/IGameOptHalS
     "$TC/bin/clang++" "${CFLAGS[@]}" -c "$s" -o "$o"
     OBJS+=("$o")
 done
-"$TC/bin/clang++" --target=aarch64-linux-android34 -stdlib=libc++ -fPIC -pie \
-    "${OBJS[@]}" "$SYS/usr/lib/aarch64-linux-android/libc++_static.a" \
-    "$SYS/usr/lib/aarch64-linux-android/libc++abi.a" \
+"$TC/bin/clang++" --target=aarch64-linux-android34 -static-libstdc++ -fPIC -pie \
+    "${OBJS[@]}" \
     -L"$(dirname "$LIBBINDER")" -lbinder_ndk -llog -lm -ldl -lc \
     -Wl,--no-as-needed -o "$DIST/vendor.oplus.hardware.gameopt-service"
 "$TC/bin/llvm-strip" --strip-unneeded "$DIST/vendor.oplus.hardware.gameopt-service"
